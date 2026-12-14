@@ -1,0 +1,12 @@
+name = "dsn-lost-found"
+compatibility_date = "2026-12-14"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dsn-lost-found"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "dsn-lost-found-images"

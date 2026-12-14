@@ -1,0 +1,13 @@
+{
+  "name": "dsn-lost-found-v5",
+  "private": true,
+  "version": "5.0.0",
+  "description": "DSN Lost & Found school community site with Cloudflare Pages Functions, D1 and R2",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy public --project-name=dsn-lost-found"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
