@@ -44,12 +44,13 @@ body{background:radial-gradient(circle at 12% 10%,#edf7ef 0,transparent 26%),rad
   <div class="checkin-card">
     <div class="checkin-brand"><div class="brand-mark">DSN</div><div><div class="brand-name">DSN Lost & Found</div><div class="brand-sub">ของหายได้คืน · SCHOOL COMMUNITY</div></div></div>
     <div class="checkin-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-item item-bag">🎒</div><div class="art-item item-key">🔑</div><div class="art-item item-bottle">🧴</div><div class="art-center">💚</div></div>
-    <div class="checkin-copy"><span class="eyebrow"><span class="dot"></span> ยินดีต้อนรับสู่ชุมชน DSN</span><h1>ก่อนเริ่มหา<br>ขอรู้จักกันนิดหนึ่ง</h1><p>กรอกข้อมูลนักเรียนเพื่อเข้าใช้งาน ไม่ต้องสมัครสมาชิก ไม่มีรหัสผ่าน</p></div>
-    <form id="checkinForm" class="checkin-form" onsubmit="submitCheckin(event)">
-      <div class="field"><label for="checkinName">ชื่อ–นามสกุลจริง</label><input class="input" id="checkinName" maxlength="100" autocomplete="name" placeholder="เช่น เด็กชายสมชาย ใจดี" required></div>
-      <div class="form-row"><div class="field"><label for="checkinRoom">ห้องเรียน</label><input class="input" id="checkinRoom" maxlength="20" placeholder="เช่น ม.3/8" required></div><div class="field"><label for="checkinNumber">เลขประจำตัวนักเรียน</label><input class="input" id="checkinNumber" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="กรอกเลขประจำตัว" required></div></div>
-      <div class="privacy-note"><span>🔒</span><span>เลขประจำตัวจะไม่แสดงบนโพสต์ ไม่เก็บไว้ในเบราว์เซอร์ และเปิดดูได้เฉพาะผู้ดูแลระบบที่ได้รับอนุญาต</span></div>
-      <button class="primary yellow checkin-submit" type="submit">เข้าสู่ชุมชน DSN <span>→</span></button>
+    <div class="checkin-copy"><span class="eyebrow"><span class="dot"></span> ยินดีต้อนรับสู่ชุมชน DSN</span><h1>เข้าสู่ระบบ<br>DSN Lost & Found</h1><p>ใช้ชื่อจริง เลขประจำตัวนักเรียน และรหัสผ่านส่วนตัว</p></div>
+    <form id="checkinForm" class="checkin-form" onsubmit="submitStudentLogin(event)">
+      <div class="field"><label for="checkinName">ชื่อ–นามสกุลจริง</label><input class="input" id="checkinName" maxlength="100" autocomplete="name" placeholder="กรอกชื่อ–นามสกุลตามทะเบียน" required></div>
+      <div class="field"><label for="checkinNumber">เลขประจำตัวนักเรียน</label><input class="input" id="checkinNumber" type="password" inputmode="numeric" autocomplete="username" maxlength="16" placeholder="กรอกเลขประจำตัว" required></div>
+      <div class="field"><label for="checkinPassword">รหัสผ่านส่วนตัว</label><input class="input" id="checkinPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="กรอกรหัสผ่านส่วนตัว" required></div>
+      <div class="privacy-note"><span>🔒</span><span>ระบบตรวจสอบชื่อและเลขประจำตัวกับทะเบียนโรงเรียน และตรวจรหัสผ่านส่วนตัวแยกตามบัญชี ห้ามบอกรหัสผ่านแก่ผู้อื่น</span></div>
+      <button class="primary yellow checkin-submit" type="submit">เข้าสู่ระบบ DSN <span>→</span></button>
       <div id="checkinMessage" class="checkin-message" role="status"></div>
     </form>
     <div class="checkin-foot">ช่วยกันโพสต์ · ช่วยกันหา · ช่วยกันส่งคืน<br><button type="button" class="action" style="margin-top:7px" onclick="openAdminFromGate()">สำหรับผู้ดูแลระบบ</button></div>
@@ -113,10 +114,12 @@ body{background:radial-gradient(circle at 12% 10%,#edf7ef 0,transparent 26%),rad
           <div class="help-box">เลขประจำตัวจะแสดงเฉพาะในหน้านี้เมื่อผู้ดูแลยืนยันตัวตนแล้ว ห้ามดาวน์โหลดหรือส่งต่อทะเบียนโดยไม่จำเป็น</div>
           <div class="roster-upload"><div><b>นำเข้าทะเบียนนักเรียน</b><p class="tiny">ไฟล์ CSV ต้องมีคอลัมน์ student_id, full_name, classroom</p></div><label class="soft-btn" for="rosterFile">เลือกไฟล์ CSV</label><input id="rosterFile" type="file" accept=".csv,text/csv" hidden onchange="uploadRoster(this)"></div>
           <div id="rosterResult" class="tiny" style="margin:8px 0"></div>
+          <div class="roster-upload" style="margin-top:12px"><div><b>ตั้งรหัสผ่านเริ่มต้นให้นักเรียน</b><p class="tiny">CSV ต้องมี student_id, full_name, temporary_password · รหัสผ่านต้องยาวอย่างน้อย 12 ตัว · นักเรียนจะต้องเปลี่ยนรหัสเมื่อเข้าใช้ครั้งแรก</p></div><label class="soft-btn" for="studentPasswordsFile">เลือกไฟล์รหัสผ่าน</label><input id="studentPasswordsFile" type="file" accept=".csv,text/csv" hidden onchange="uploadStudentPasswords(this)"></div>
+          <div id="passwordImportResult" class="tiny" style="margin:8px 0"></div>
           <div class="table-wrap"><table class="student-table"><thead><tr><th>เลขประจำตัว</th><th>ชื่อ–นามสกุล</th><th>ห้อง</th><th>เข้าใช้ล่าสุด</th></tr></thead><tbody id="studentRows"><tr><td colspan="4">กำลังโหลดทะเบียน...</td></tr></tbody></table></div>
         </div>
       </div>
-      <div class="notice-local">นักเรียนไม่ต้องมีรหัสผ่าน แต่ต้องกรอกข้อมูลให้ตรงกับทะเบียนที่โรงเรียนอนุมัติ ผู้ดูแลต้องเก็บรหัสเข้าถึงไว้อย่างปลอดภัย</div>
+      <div class="notice-local">นักเรียนเข้าสู่ระบบด้วยชื่อจริง เลขประจำตัว และรหัสผ่านส่วนตัว ผู้ดูแลต้องเก็บรหัสเข้าถึงไว้อย่างปลอดภัย</div>
     </section>
   </main>
   <aside class="rightcol">
@@ -151,26 +154,64 @@ function fmtDate(d){if(!d)return'';let a=d.split('-');return `${a[2]}/${a[1]}/${
 function timeAgo(ts){let m=Math.max(0,Math.floor((Date.now()-Number(ts))/60000));if(m<1)return'เมื่อสักครู่';if(m<60)return m+' นาทีที่แล้ว';let h=Math.floor(m/60);if(h<24)return h+' ชั่วโมงที่แล้ว';return Math.floor(h/24)+' วันที่แล้ว';}
 function iconFor(cat){return ({'กระเป๋า':'🎒','อุปกรณ์การเรียน':'✏️','อุปกรณ์อิเล็กทรอนิกส์':'🎧','เครื่องใช้ส่วนตัว':'🧴','ขวดน้ำ':'🧴','บัตร / เอกสาร':'🪪','กุญแจ':'🔑','เครื่องแต่งกาย':'🧥','อื่น ๆ':'📦'})[cat]||'📦';}
 function toast(msg){let e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),3200);}
-function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('backdrop').classList.add('open');}
+function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;const closeButton=document.querySelector('#backdrop .close');if(closeButton)closeButton.style.display='';$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeModal();};$('backdrop').classList.add('open');}
 function closeModal(){$('backdrop').classList.remove('open');}
 function showCheckin(show=true){$('checkinGate').classList.toggle('hidden',!show);document.body.style.overflow=show?'hidden':'';}
 function openAdminFromGate(){showCheckin(false);go('moderation');}
 function checkinMessage(msg,isError=true){$('checkinMessage').textContent=msg||'';$('checkinMessage').style.color=isError?'var(--red)':'var(--green)';}
 function renderProfile(){if(!profile)return;['topAvatar','sideAvatar','composerAvatar'].forEach(id=>{let e=$(id);if(e)e.textContent=initials(profile.name)});$('topName').textContent=profile.name;$('sideName').textContent=profile.name;$('sideRoom').textContent=profile.room||'ชุมชนนักเรียน DSN';}
 async function boot(){
-  try{const s=await api('/session');if(s.authenticated){profile=s.profile;showCheckin(false);renderProfile();await loadPosts();await renderActivity();}
-    else {showCheckin(true);}
+  try{
+    const s=await api('/session');
+    if(s.authenticated){
+      profile=s.profile;showCheckin(false);renderProfile();
+      if(s.mustChangePassword){openStudentPasswordChange(true);return;}
+      await loadPosts();await renderActivity();
+    } else {showCheckin(true);}
   }catch(err){showCheckin(true);checkinMessage(err.message);$('checkinMessage').style.color='var(--orange)';}
 }
-async function submitCheckin(e){e.preventDefault();let fullName=$('checkinName').value.trim(),room=$('checkinRoom').value.trim(),studentNumber=$('checkinNumber').value.trim();if(!fullName||!room||!studentNumber){checkinMessage('กรอกข้อมูลให้ครบทุกช่อง');return;}
-  const btn=$('checkinForm').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='กำลังตรวจสอบข้อมูล...';checkinMessage('');
-  try{const r=await api('/checkin',{method:'POST',body:JSON.stringify({fullName,room,studentNumber})});profile=r.profile;$('checkinNumber').value='';showCheckin(false);renderProfile();go('feed');await renderActivity();toast('ยินดีต้อนรับสู่ชุมชน DSN 💚');}
-  catch(err){checkinMessage(err.message);}
-  finally{btn.disabled=false;btn.innerHTML='เข้าสู่ชุมชน DSN <span>→</span>';}
+async function submitStudentLogin(e){
+  e.preventDefault();
+  const fullName=$('checkinName').value.trim();
+  const studentNumber=$('checkinNumber').value.trim();
+  const password=$('checkinPassword').value;
+  if(!fullName||!studentNumber||!password){checkinMessage('กรอกชื่อ เลขประจำตัว และรหัสผ่านให้ครบ');return;}
+  const btn=$('checkinForm').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='กำลังตรวจสอบบัญชี...';checkinMessage('');
+  try{
+    const r=await api('/login',{method:'POST',body:JSON.stringify({fullName,studentNumber,password})});
+    profile=r.profile;$('checkinNumber').value='';$('checkinPassword').value='';showCheckin(false);renderProfile();
+    if(r.mustChangePassword){openStudentPasswordChange(true);toast('เข้าสู่ระบบครั้งแรก กรุณาตั้งรหัสผ่านส่วนตัวใหม่');}
+    else {go('feed');await renderActivity();toast('ยินดีต้อนรับสู่ชุมชน DSN 💚');}
+  }catch(err){checkinMessage(err.message);}
+  finally{btn.disabled=false;btn.innerHTML='เข้าสู่ระบบ DSN <span>→</span>';}
 }
-function editProfile(){openModal('แก้ไขข้อมูลนักเรียน',`<p class="tiny">กรอกข้อมูลทั้ง 3 รายการอีกครั้ง ระบบจะตรวจสอบกับทะเบียนโรงเรียน เลขประจำตัวจะไม่แสดงบนโพสต์</p><form onsubmit="saveProfileForm(event)"><div class="field"><label>ชื่อ–นามสกุลจริง *</label><input class="input" id="profileName" maxlength="100" required value="${esc(profile?.name||'')}"></div><div class="form-row"><div class="field"><label>ห้องเรียน *</label><input class="input" id="profileRoom" maxlength="20" required value="${esc(profile?.room||'')}"></div><div class="field"><label>เลขประจำตัว *</label><input class="input" id="profileNumber" type="password" inputmode="numeric" autocomplete="off" required></div></div><div class="modal-actions"><button class="primary" type="submit">ยืนยันและบันทึก</button><button class="soft-btn" type="button" onclick="closeModal()">ยกเลิก</button></div><button class="soft-btn" style="width:100%;margin-top:10px;color:var(--red)" type="button" onclick="studentLogout()">ออกจากอุปกรณ์นี้ / เปลี่ยนนักเรียน</button></form>`);}
-async function studentLogout(){if(!confirm('ต้องการออกจากอุปกรณ์นี้หรือไม่?'))return;try{await api('/logout',{method:'POST',body:'{}'});}catch(e){}profile=null;posts=[];showCheckin(true);closeModal();$('checkinForm').reset();checkinMessage('');toast('ออกจากอุปกรณ์นี้แล้ว');}
-async function saveProfileForm(e){e.preventDefault();try{let r=await api('/checkin',{method:'POST',body:JSON.stringify({fullName:$('profileName').value.trim(),room:$('profileRoom').value.trim(),studentNumber:$('profileNumber').value.trim()})});profile=r.profile;closeModal();renderProfile();await loadPosts();toast('อัปเดตข้อมูลนักเรียนแล้ว');}catch(err){toast(err.message);}}
+function passwordChangeFormHtml(force){
+  return `<p class="tiny">${force?'นี่เป็นการเข้าสู่ระบบครั้งแรก กรุณาเปลี่ยนรหัสผ่านชั่วคราวเป็นรหัสผ่านส่วนตัวของคุณ':'ตั้งรหัสผ่านใหม่เพื่อป้องกันผู้อื่นเข้าใช้บัญชี'}</p>${force?'':'<div class="field"><label>รหัสผ่านปัจจุบัน *</label><input class="input" id="currentStudentPassword" type="password" autocomplete="current-password" required></div>'}<form onsubmit="changeStudentPasswordForm(event,${force?'true':'false'})"><div class="field"><label>รหัสผ่านใหม่ *</label><input class="input" id="newStudentPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required placeholder="อย่างน้อย 12 ตัวอักษร"></div><div class="field"><label>ยืนยันรหัสผ่านใหม่ *</label><input class="input" id="confirmStudentPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></div><div class="help-box">ควรใช้รหัสผ่านที่เดายาก ไม่ใช้เลขประจำตัว วันเกิด หรือรหัสผ่านเดียวกับบัญชีอื่น</div><div class="modal-actions"><button class="primary" type="submit">บันทึกรหัสผ่านใหม่</button>${force?'':'<button class="soft-btn" type="button" onclick="closeModal()">ยกเลิก</button>'}</div></form>${force?'':'<button class="soft-btn" style="width:100%;margin-top:10px;color:var(--red)" type="button" onclick="studentLogout()">ออกจากระบบบนอุปกรณ์นี้</button>'}`;
+}
+function openStudentPasswordChange(force=false){
+  openModal(force?'ตั้งรหัสผ่านส่วนตัวก่อนใช้งาน':'เปลี่ยนรหัสผ่านส่วนตัว',passwordChangeFormHtml(force));
+  const closeButton=document.querySelector('#backdrop .close');
+  if(force){if(closeButton)closeButton.style.display='none';$('backdrop').onclick=()=>{};}
+  else {$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeModal();};}
+}
+async function changeStudentPasswordForm(e,force){
+  e.preventDefault();
+  const newPassword=$('newStudentPassword').value;
+  const confirmPassword=$('confirmStudentPassword').value;
+  if(newPassword.length<12){toast('รหัสผ่านใหม่ต้องมีอย่างน้อย 12 ตัวอักษร');return;}
+  if(newPassword!==confirmPassword){toast('รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');return;}
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='กำลังบันทึกรหัสผ่าน...';
+  try{
+    const payload={newPassword};
+    if(!force)payload.currentPassword=$('currentStudentPassword').value;
+    await api('/password/change',{method:'POST',body:JSON.stringify(payload)});
+    closeModal();$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeModal();};
+    await loadPosts();await renderActivity();toast('เปลี่ยนรหัสผ่านเรียบร้อยแล้ว');
+  }catch(err){toast(err.message);}
+  finally{btn.disabled=false;btn.textContent='บันทึกรหัสผ่านใหม่';}
+}
+function editProfile(){openStudentPasswordChange(false);}
+async function studentLogout(){if(!confirm('ต้องการออกจากระบบบนอุปกรณ์นี้หรือไม่?'))return;try{await api('/logout',{method:'POST',body:'{}'});}catch(e){}profile=null;posts=[];showCheckin(true);closeModal();$('checkinForm').reset();checkinMessage('');toast('ออกจากระบบแล้ว');}
 function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='feed')loadPosts();if(page==='activity')renderActivity();if(page==='moderation')renderModerationGate();window.scrollTo({top:0,behavior:'smooth'});}
 function setFilter(f){activeFilter=f;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));document.querySelectorAll('.side-link').forEach(b=>b.classList.remove('active'));renderFeed();}
 async function loadPosts(){try{let data=await api('/posts');posts=data.posts||[];renderFeed();}catch(err){$('feed').innerHTML=`<div class="empty"><div class="emoji">☁️</div><b>ยังเชื่อมต่อฐานข้อมูลไม่ได้</b><span style="font-size:11px">${esc(err.message)}<br>ตรวจสอบคู่มือ Deploy Cloudflare Pages ก่อนเปิดใช้งาน</span></div>`;}}
@@ -179,11 +220,54 @@ function renderStats(){let day=new Date().toISOString().slice(0,10);$('statLost'
 function renderPost(p){let found=p.type==='found',isMine=!!p.isMine,liked=!!p.liked,photo=p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">`:`<div class="post-placeholder">${p.emoji||iconFor(p.category)}</div>`,status=p.resolved?`<div class="post-status safe">✅ รายการนี้ได้รับการจัดการแล้ว</div>`:found?`<div class="post-status ${p.handover==='ฝากไว้ที่จุดรับของแล้ว'?'safe':'warn'}">${p.handover==='ฝากไว้ที่จุดรับของแล้ว'?'📍 ฝากไว้ที่จุดรับของแล้ว':'⚠️ ยังอยู่กับผู้พบ · กรุณานำส่งครู/จุดรับของ'}</div>`:`<div class="post-status neutral">🔎 กำลังตามหา · ใครพบช่วยแจ้งเบาะแสได้</div>`;
  return `<article class="post"><div class="post-head"><div class="post-avatar">${esc(initials(p.author))}</div><div class="post-person"><div class="post-name">${esc(p.author||'นักเรียน DSN')} ${p.room?`<span style="font-size:10px;font-weight:550;color:#819087">· ${esc(p.room)}</span>`:''}</div><div class="post-time">${timeAgo(p.createdAt)}</div></div><span class="kind-pill ${found?'found':'lost'}">${found?'🎒 เจอของแล้ว':'🔎 ตามหาของ'}</span><button class="icon-btn" title="ตัวเลือกโพสต์" onclick="postOptions('${esc(p.id)}')">•••</button></div><div class="post-photo">${photo}<span class="photo-label">${esc(p.category||'สิ่งของ')}</span></div><div class="post-actions"><button class="action ${liked?'liked':''}" onclick="toggleLike('${esc(p.id)}')">${liked?'♥':'♡'} ถูกใจ ${p.likes||0}</button><button class="action" onclick="openResponse('${esc(p.id)}')">↗ ${found?'ขอรับคืน / ให้ข้อมูล':'ฉันมีเบาะแส'}</button><span class="action-spacer"></span><button class="action" onclick="copyPost('${esc(p.id)}')">▢ คัดลอกรหัส</button></div><div class="post-copy"><div class="post-caption"><b>${esc(p.title)}</b>${p.caption?' — '+esc(p.caption):''}</div><div class="post-meta"><span>📍 ${esc(p.place)}</span><span>📅 ${fmtDate(p.date)}</span></div>${status}</div>${isMine&&!p.resolved?`<div class="post-cta"><button class="soft-btn" onclick="markResolved('${esc(p.id)}')">✓ ทำเครื่องหมายว่าเรียบร้อย</button>${found&&p.handover!=='ฝากไว้ที่จุดรับของแล้ว'?`<button class="soft-btn" onclick="updateHandover('${esc(p.id)}')">📍 ฝากไว้ที่จุดรับของแล้ว</button>`:''}</div>`:''}<div class="post-footer"><span>รหัสโพสต์ ${esc(p.id)}</span><button class="action" onclick="reportPost('${esc(p.id)}')">⚑ รายงานโพสต์</button></div></article>`;}
 async function openComposer(type='lost'){selectedType=type;renderComposer();}
-function renderComposer(){let isFound=selectedType==='found';openModal('สร้างโพสต์ใหม่',`<div class="type-switch"><button type="button" class="type-option ${!isFound?'active lost':''}" onclick="chooseType('lost')">🔎 ตามหาของ</button><button type="button" class="type-option ${isFound?'active found':''}" onclick="chooseType('found')">🎒 เจอของแล้ว</button></div><form onsubmit="submitPost(event)"><div class="field"><label>รูปภาพสิ่งของ <span class="tiny">(ไม่บังคับ)</span></label><label class="upload" for="postImage">▧ เพิ่มรูป / ถ่ายภาพจากมือถือ <small style="display:block;font-size:10px;font-weight:500;color:#7c8b81;margin-top:3px">JPG, PNG หรือ WEBP ไม่เกิน 4 MB (ระบบย่อรูปให้อัตโนมัติ)</small><img id="postPreview" alt="ตัวอย่างภาพ"></label><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden onchange="previewPostImage(this)"></div><div class="field"><label>${isFound?'ชื่อสิ่งของที่พบ':'ชื่อสิ่งของที่ตามหา'} *</label><input class="input" id="postTitle" maxlength="60" required placeholder="เช่น กระเป๋าดินสอสีดำ"></div><div class="form-row"><div class="field"><label>ประเภท</label><select class="select" id="postCategory"><option>กระเป๋า</option><option>อุปกรณ์การเรียน</option><option>อุปกรณ์อิเล็กทรอนิกส์</option><option>เครื่องใช้ส่วนตัว</option><option>ขวดน้ำ</option><option>บัตร / เอกสาร</option><option>กุญแจ</option><option>เครื่องแต่งกาย</option><option>อื่น ๆ</option></select></div><div class="field"><label>${isFound?'วันที่พบ':'วันที่คาดว่าหาย'} *</label><input class="input" type="date" id="postDate" value="${new Date().toISOString().slice(0,10)}" required></div></div><div class="field"><label>${isFound?'พบที่ไหน?':'เห็นครั้งสุดท้ายที่ไหน?'} *</label><input class="input" id="postPlace" maxlength="80" required placeholder="เช่น โรงอาหาร / อาคาร 2 ชั้น 3"></div><div class="field"><label>เขียนข้อความถึงเพื่อน ๆ</label><textarea class="textarea" id="postCaption" maxlength="350" placeholder="บอกรายละเอียดที่ช่วยให้ตามหาได้ (อย่าเปิดเผยจุดสังเกตลับ)"></textarea></div>${isFound?`<div class="field"><label>ตอนนี้สิ่งของอยู่ที่ไหน? *</label><select class="select" id="postHandover" required><option value="ฝากไว้ที่จุดรับของแล้ว">ฝากไว้ที่ครู / จุดรับของแล้ว</option><option value="ยังอยู่กับฉัน">ยังอยู่กับฉัน (จะนำไปฝากเร็ว ๆ นี้)</option></select></div>`:''}<div class="help-box">โพสต์จะแสดงบนฟีดทันที เลขประจำตัวนักเรียนจะไม่แสดงต่อสาธารณะ</div><div class="modal-actions"><button class="primary yellow" type="submit">โพสต์เลย ↗</button><button class="soft-btn" type="button" onclick="closeModal()">ยกเลิก</button></div></form>`);}
+function renderComposer(){let isFound=selectedType==='found';openModal('สร้างโพสต์ใหม่',`<div class="type-switch"><button type="button" class="type-option ${!isFound?'active lost':''}" onclick="chooseType('lost')">🔎 ตามหาของ</button><button type="button" class="type-option ${isFound?'active found':''}" onclick="chooseType('found')">🎒 เจอของแล้ว</button></div><form onsubmit="submitPost(event)"><div class="field"><label>รูปภาพสิ่งของ <span class="tiny">(ไม่บังคับ)</span></label><div class="upload"><div>เพิ่มรูปภาพสิ่งของ</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><label class="soft-btn" for="postImage" style="display:block;text-align:center">▧ เลือกจากแกลเลอรี</label><label class="soft-btn" for="postCameraImage" style="display:block;text-align:center">📷 ถ่ายภาพใหม่</label></div><small style="display:block;font-size:10px;font-weight:500;color:#7c8b81;margin-top:8px">JPG, PNG หรือ WEBP · ขนาดไฟล์ต้นฉบับไม่เกิน 20 MB · ระบบย่อรูปให้อัตโนมัติก่อนบันทึก</small><img id="postPreview" alt="ตัวอย่างภาพ"></div><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="previewPostImage(this)"><input id="postCameraImage" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden onchange="previewPostImage(this)"></div><div class="field"><label>${isFound?'ชื่อสิ่งของที่พบ':'ชื่อสิ่งของที่ตามหา'} *</label><input class="input" id="postTitle" maxlength="60" required placeholder="เช่น กระเป๋าดินสอสีดำ"></div><div class="form-row"><div class="field"><label>ประเภท</label><select class="select" id="postCategory"><option>กระเป๋า</option><option>อุปกรณ์การเรียน</option><option>อุปกรณ์อิเล็กทรอนิกส์</option><option>เครื่องใช้ส่วนตัว</option><option>ขวดน้ำ</option><option>บัตร / เอกสาร</option><option>กุญแจ</option><option>เครื่องแต่งกาย</option><option>อื่น ๆ</option></select></div><div class="field"><label>${isFound?'วันที่พบ':'วันที่คาดว่าหาย'} *</label><input class="input" type="date" id="postDate" value="${new Date().toISOString().slice(0,10)}" required></div></div><div class="field"><label>${isFound?'พบที่ไหน?':'เห็นครั้งสุดท้ายที่ไหน?'} *</label><input class="input" id="postPlace" maxlength="80" required placeholder="เช่น โรงอาหาร / อาคาร 2 ชั้น 3"></div><div class="field"><label>เขียนข้อความถึงเพื่อน ๆ</label><textarea class="textarea" id="postCaption" maxlength="350" placeholder="บอกรายละเอียดที่ช่วยให้ตามหาได้ (อย่าเปิดเผยจุดสังเกตลับ)"></textarea></div>${isFound?`<div class="field"><label>ตอนนี้สิ่งของอยู่ที่ไหน? *</label><select class="select" id="postHandover" required><option value="ฝากไว้ที่จุดรับของแล้ว">ฝากไว้ที่ครู / จุดรับของแล้ว</option><option value="ยังอยู่กับฉัน">ยังอยู่กับฉัน (จะนำไปฝากเร็ว ๆ นี้)</option></select></div>`:''}<div class="help-box">โพสต์จะแสดงบนฟีดทันที เลขประจำตัวนักเรียนจะไม่แสดงต่อสาธารณะ</div><div class="modal-actions"><button class="primary yellow" type="submit">โพสต์เลย ↗</button><button class="soft-btn" type="button" onclick="closeModal()">ยกเลิก</button></div></form>`);}
 function chooseType(t){selectedType=t;renderComposer();}
-function previewPostImage(input){const f=input.files&&input.files[0];if(!f)return;if(f.size>4*1024*1024){toast('รูปใหญ่เกิน 4 MB กรุณาเลือกรูปใหม่');input.value='';return;}const img=$('postPreview');const r=new FileReader();r.onload=()=>{img.src=r.result;img.style.display='block';};r.readAsDataURL(f);}
-function compressImage(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');const reader=new FileReader();reader.onerror=()=>reject(new Error('อ่านรูปภาพไม่สำเร็จ'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('ไฟล์รูปภาพไม่ถูกต้อง'));img.onload=()=>{const max=1000,s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72));};img.src=reader.result;};reader.readAsDataURL(file);});}
-async function submitPost(e){e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='กำลังโพสต์...';try{const image=await compressImage($('postImage').files[0]);const data={type:selectedType,title:$('postTitle').value.trim(),category:$('postCategory').value,date:$('postDate').value,place:$('postPlace').value.trim(),caption:$('postCaption').value.trim(),imageData:image,handover:selectedType==='found'?$('postHandover').value:''};await api('/posts',{method:'POST',body:JSON.stringify(data)});closeModal();activeFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));await loadPosts();toast('โพสต์ของคุณขึ้นฟีดแล้ว 🎉');}catch(err){toast(err.message);}finally{btn.disabled=false;btn.textContent='โพสต์เลย ↗';}}
+const MAX_POST_IMAGE_BYTES=20*1024*1024;
+function previewPostImage(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  // Keep only one selected source: gallery OR camera.
+  $(input.id==='postImage'?'postCameraImage':'postImage').value='';
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(f.type)){toast('รองรับเฉพาะไฟล์ JPG, PNG หรือ WEBP');input.value='';return;}
+  if(f.size>MAX_POST_IMAGE_BYTES){toast('รูปใหญ่เกิน 20 MB กรุณาเลือกรูปที่มีขนาดเล็กลง');input.value='';return;}
+  const img=$('postPreview');const r=new FileReader();
+  r.onload=()=>{img.src=r.result;img.style.display='block';};
+  r.onerror=()=>{toast('อ่านรูปภาพไม่สำเร็จ กรุณาลองใหม่');input.value='';};
+  r.readAsDataURL(f);
+}
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file)return resolve('');
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('อ่านรูปภาพไม่สำเร็จ'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('เปิดไฟล์รูปภาพไม่ได้ กรุณาใช้ JPG, PNG หรือ WEBP'));
+      img.onload=()=>{
+        let scale=Math.min(1,1280/Math.max(img.width,img.height));
+        const canvas=document.createElement('canvas');
+        const ctx=canvas.getContext('2d');
+        if(!ctx){reject(new Error('อุปกรณ์ไม่สามารถประมวลผลรูปภาพได้'));return;}
+        let quality=.80,data='';
+        for(let attempt=0;attempt<8;attempt++){
+          canvas.width=Math.max(1,Math.round(img.width*scale));
+          canvas.height=Math.max(1,Math.round(img.height*scale));
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          data=canvas.toDataURL('image/jpeg',quality);
+          // Keep the final base64 payload below the server's 850 KB decoded-image limit.
+          if(data.length<=1100000)break;
+          if(quality>.56)quality-=.08;else scale*=.85;
+        }
+        if(data.length>1100000){reject(new Error('ไม่สามารถย่อรูปให้อยู่ในขนาดที่ระบบรับได้ กรุณาเลือกรูปอื่น'));return;}
+        resolve(data);
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function submitPost(e){e.preventDefault();const form=e.target,btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='กำลังโพสต์...';try{const imageFile=$('postImage').files[0]||$('postCameraImage').files[0];const image=await compressImage(imageFile);const data={type:selectedType,title:$('postTitle').value.trim(),category:$('postCategory').value,date:$('postDate').value,place:$('postPlace').value.trim(),caption:$('postCaption').value.trim(),imageData:image,handover:selectedType==='found'?$('postHandover').value:''};await api('/posts',{method:'POST',body:JSON.stringify(data)});closeModal();activeFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));await loadPosts();toast('โพสต์ของคุณขึ้นฟีดแล้ว 🎉');}catch(err){toast(err.message);}finally{btn.disabled=false;btn.textContent='โพสต์เลย ↗';}}
 function postOptions(id){let p=posts.find(x=>x.id===id);if(!p)return;openModal('ตัวเลือกโพสต์',`${p.isMine?`<button class="soft-btn" style="width:100%;margin-bottom:8px" onclick="markResolved('${esc(id)}');closeModal()">✓ ทำเครื่องหมายว่าเรียบร้อย</button><button class="soft-btn" style="width:100%;margin-bottom:8px" onclick="deletePost('${esc(id)}')">ลบโพสต์นี้</button>`:''}<button class="soft-btn" style="width:100%" onclick="closeModal();reportPost('${esc(id)}')">⚑ รายงานโพสต์นี้</button>`);}
 async function toggleLike(id){try{await api(`/posts/${encodeURIComponent(id)}/like`,{method:'POST',body:'{}'});await loadPosts();}catch(err){toast(err.message);}}
 function copyPost(id){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(id).then(()=>toast('คัดลอกรหัสโพสต์แล้ว')).catch(()=>toast('รหัสโพสต์: '+id));else toast('รหัสโพสต์: '+id);}
@@ -205,6 +289,14 @@ async function reviewReport(id){try{await api(`/admin/reports/${encodeURICompone
 async function removeReportedPost(postId,reportId){if(!confirm('ยืนยันนำโพสต์นี้ออกจากฟีด?'))return;try{await api(`/admin/posts/${encodeURIComponent(postId)}`,{method:'DELETE'});await api(`/admin/reports/${encodeURIComponent(reportId)}/review`,{method:'POST',body:'{}'});renderModeration();loadPosts();toast('นำโพสต์ออกจากฟีดแล้ว');}catch(err){toast(err.message);}}
 async function renderStudents(){let tbody=$('studentRows');tbody.innerHTML='<tr><td colspan="4">กำลังโหลดทะเบียน...</td></tr>';try{let d=await api('/admin/students');let arr=d.students||[];tbody.innerHTML=arr.length?arr.map(s=>`<tr><td>(${esc(s.studentNumber)})</td><td>${esc(s.fullName)}</td><td>${esc(s.classroom)}</td><td>${s.lastSeen?new Date(s.lastSeen).toLocaleString('th-TH'):'—'}</td></tr>`).join(''):'<tr><td colspan="4">ยังไม่มีนักเรียนลงชื่อเข้าใช้</td></tr>';}catch(err){tbody.innerHTML=`<tr><td colspan="4">${esc(err.message)}</td></tr>`;}}
 async function uploadRoster(input){const file=input.files?.[0];if(!file)return;if(!confirm('การนำเข้าทะเบียนใหม่จะแทนที่ทะเบียนเดิมทั้งหมด และอาจทำให้ผู้ที่ไม่มีชื่อในไฟล์ถูกออกจากระบบ ต้องการดำเนินการต่อหรือไม่?')){input.value='';return;}if(file.size>2*1024*1024){toast('ไฟล์ CSV ต้องมีขนาดไม่เกิน 2 MB');input.value='';return;}try{const csv=await file.text();const d=await api('/admin/roster',{method:'POST',body:JSON.stringify({csv})});$('rosterResult').textContent=`นำเข้าทะเบียนสำเร็จ ${d.imported} รายการ`;toast('นำเข้าทะเบียนนักเรียนแล้ว');}catch(err){$('rosterResult').textContent=err.message;toast(err.message);}finally{input.value='';}}
+async function uploadStudentPasswords(input){
+  const file=input.files?.[0];if(!file)return;
+  if(!confirm('ไฟล์นี้มีรหัสผ่านเริ่มต้นของนักเรียน การนำเข้าจะตั้งรหัสชั่วคราวใหม่ให้ทุกบัญชีในไฟล์และบังคับเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก ดำเนินการต่อหรือไม่?')){input.value='';return;}
+  if(file.size>2*1024*1024){toast('ไฟล์ CSV ต้องมีขนาดไม่เกิน 2 MB');input.value='';return;}
+  try{const csv=await file.text();const d=await api('/admin/student-passwords',{method:'POST',body:JSON.stringify({csv})});$('passwordImportResult').textContent=d.message||`ตั้งรหัสผ่านสำเร็จ ${d.imported} บัญชี`;toast('ตั้งรหัสผ่านเริ่มต้นนักเรียนเรียบร้อย');}
+  catch(err){$('passwordImportResult').textContent=err.message;toast(err.message);}
+  finally{input.value='';}
+}
 // Initial data is loaded from the shared server database; no student ID is stored in browser storage.
 renderProfile();boot();
 // Refresh feed periodically so updates from other devices appear without manual reload.
